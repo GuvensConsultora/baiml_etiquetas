@@ -52,12 +52,9 @@
                 <field name="modelo"/>
                 <field name="ubicacion"/>
                 <field name="tipos_soportados"/>
-                <filter name="filter_active" string="Activas" domain="[('active','=',True)]"/>
-                <filter name="filter_inactive" string="Archivadas" domain="[('active','=',False)]"/>
-                <group expand="0" string="Agrupar por">
-                    <filter name="group_modelo" string="Modelo" context="{'group_by':'modelo'}"/>
-                    <filter name="group_ubicacion" string="Ubicacion" context="{'group_by':'ubicacion'}"/>
-                </group>
+                <separator/>
+                <filter string="Modelo" name="g_modelo" context="{'group_by':'modelo'}"/>
+                <filter string="Ubicación" name="g_ubicacion" context="{'group_by':'ubicacion'}"/>
             </search>
         </field>
     </record>
