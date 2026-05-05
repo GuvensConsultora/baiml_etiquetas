@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_baiml_printer_user,baiml.printer user,model_baiml_printer,stock.group_stock_user,1,0,0,0
+access_baiml_printer_manager,baiml.printer manager,model_baiml_printer,stock.group_stock_manager,1,1,1,1
+access_imprimir_etiqueta_wizard,baiml.imprimir.etiqueta.wizard,model_baiml_imprimir_etiqueta_wizard,stock.group_stock_user,1,1,1,1
+access_imprimir_minimulti_wizard,baiml.imprimir.minimulti.wizard,model_baiml_imprimir_minimulti_wizard,stock.group_stock_user,1,1,1,1

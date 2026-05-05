@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_baiml_printer_list" model="ir.ui.view">
+        <field name="name">baiml.printer.list</field>
+        <field name="model">baiml.printer</field>
+        <field name="arch" type="xml">
+            <list string="Impresoras de etiquetas">
+                <field name="name"/>
+                <field name="modelo"/>
+                <field name="ubicacion"/>
+                <field name="agente_url"/>
+                <field name="printer_id_agente"/>
+                <field name="tipos_soportados"/>
+                <field name="active" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_baiml_printer_form" model="ir.ui.view">
+        <field name="name">baiml.printer.form</field>
+        <field name="model">baiml.printer</field>
+        <field name="arch" type="xml">
+            <form string="Impresora de etiquetas">
+                <sheet>
+                    <group>
+                        <group string="Identificacion">
+                            <field name="name"/>
+                            <field name="modelo"/>
+                            <field name="ubicacion"/>
+                            <field name="active"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Conexion al agente">
+                            <field name="agente_url"/>
+                            <field name="printer_id_agente"/>
+                            <field name="tipos_soportados"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_baiml_printer_search" model="ir.ui.view">
+        <field name="name">baiml.printer.search</field>
+        <field name="model">baiml.printer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="modelo"/>
+                <field name="ubicacion"/>
+                <field name="tipos_soportados"/>
+                <filter name="filter_active" string="Activas" domain="[('active','=',True)]"/>
+                <filter name="filter_inactive" string="Archivadas" domain="[('active','=',False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_modelo" string="Modelo" context="{'group_by':'modelo'}"/>
+                    <filter name="group_ubicacion" string="Ubicacion" context="{'group_by':'ubicacion'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_baiml_printer" model="ir.actions.act_window">
+        <field name="name">Impresoras de etiquetas</field>
+        <field name="res_model">baiml.printer</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_baiml_printer_search"/>
+    </record>
+
+</odoo>

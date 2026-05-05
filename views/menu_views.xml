@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_baiml_etiquetas_root"
+              name="Etiquetas Zebra"
+              parent="stock.menu_stock_config_settings"
+              sequence="100"/>
+
+    <menuitem id="menu_baiml_printer"
+              name="Impresoras"
+              parent="menu_baiml_etiquetas_root"
+              action="action_baiml_printer"
+              sequence="10"/>
+
+</odoo>

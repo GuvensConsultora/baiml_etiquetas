@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Pre-carga las dos Zebras virtuales del simulador. La URL apunta a la
+         IP ZeroTier del PC del usuario; ajustar a la IP real del agente
+         cuando se despliegue en planta. -->
+
+    <record id="printer_zd220_pedidos" model="baiml.printer">
+        <field name="name">ZD220 Despacho</field>
+        <field name="modelo">ZD220</field>
+        <field name="ubicacion">Despacho</field>
+        <field name="agente_url">http://192.168.195.164:8088</field>
+        <field name="printer_id_agente">zd220-pedidos</field>
+        <field name="tipos_soportados">pedido,producto-mini,mini-multi</field>
+    </record>
+
+    <record id="printer_zd420_produccion" model="baiml.printer">
+        <field name="name">ZD420 Produccion</field>
+        <field name="modelo">ZD420</field>
+        <field name="ubicacion">Produccion</field>
+        <field name="agente_url">http://192.168.195.164:8088</field>
+        <field name="printer_id_agente">zd420-produccion</field>
+        <field name="tipos_soportados">producto-barcode,produccion</field>
+    </record>
+
+</odoo>
